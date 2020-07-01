@@ -2,16 +2,15 @@
 
 ![firebase-poster](https://1.bp.blogspot.com/-YIfQT6q8ZM4/Vzyq5z1B8HI/AAAAAAAAAAc/UmWSSMLKtKgtH7CACElUp12zXkrPK5UoACLcB/s1600/image00.png)
 
-For my [final project](https://github.com/tnanhekhan/vocab) for the Web Development Minor, I built my project with the [Firebase Platform](https://firebase.google.com/). Firebase is a platform which has a bunch of infrastructure and services that are maintained and operated by Google. Think with services and infrastructure about things like analytics, authentication, databases, file storage, push notifications, machine learning and much more. Firebase is a kind of back-end but in the cloud. 
-
+For my [final project](https://github.com/tnanhekhan/vocab) for the Web Development Minor, I built my project with the [Firebase Platform](https://firebase.google.com/). Firebase is a platform which has a bunch of infrastructure and services that are maintained and operated by Google. Think with services and infrastructure about things like analytics, authentication, databases, file storage, push notifications, machine learning and much more. Firebase is a kind of back-end but in the cloud.
 ## Table of Contents
 - [Platforms](#platforms)
 - [Setup](#setup)
 - [Authentication](#authentication)
-- [Cloud Functions](#)
-- [Cloud Storage](#)
-- [Database](#)
-
+- [Cloud Functions](#cloud-functions)
+- [Cloud Storage](#cloud-storage)
+- [Database](#database)
+- [Conclusion](#conclusion)
 - [Sources](#sources)
 
 ## Platforms
@@ -52,7 +51,7 @@ You can also handle two factor authentication through Firebase:
 
 
 ## Cloud Functions
-With Firebase Cloud Functions you can run Node.js code in response to events triggered in your application. So it is a kind of "serverless" Node back-end. For my final project I run an Express app and a DialogFlow app completely through Cloud Functions only, there is no Heroku or something else running. [Here is some documentation](https://firebase.google.com/docs/functions/http-events) by Firebase so you can get started yourself for running Express Apps through Cloud Functions. Here is a snippet from the documentation:
+With Firebase Cloud Functions you can run Node.js code in response to events triggered in your application. So it is a kind of "serverless" Node back-end. For my final project I run an Express app and a DialogFlow app completely through Cloud Functions only, there is no Heroku dyno or something else running. [Here is some documentation](https://firebase.google.com/docs/functions/http-events) by Firebase so you can get started yourself for running Express Apps through Cloud Functions. Here is a snippet from the documentation:
 ```javascript
 const express = require('express');
 const cors = require('cors');
@@ -76,16 +75,31 @@ app.get('/', (req, res) => res.send(Widgets.list()));
 exports.widgets = functions.https.onRequest(app);
 ```
 
-It looks basically the same as a standard express app, only at the end you use `functions.https.onRequest(app);` instead of running your own http server. Because cloud functions itself acts as the server. When developing on a local machine you also use `firebase serve` instead of your own node / nodemon command.
+It looks basically the same as a standard express app, only at the end you use `functions.https.onRequest(app);` instead of running your own http server. Because cloud functions itself acts as the server. When developing on a local machine you also use `firebase serve` instead of your own node / nodemon command. With [Firebase Hosting](https://firebase.google.com/docs/hosting) you can lead your application to your express app instance running in Cloud Functions.
 
 ## Cloud Storage
+With Firebase Cloud Storage you can upload and download files from clients. You can implement a image upload system for example like I did for my final project. Firebase Cloud Storage works like having your own Google Drive instance for your application. Within this instance you can upload any file structured with folders. Here is a screenshot how it looks:
+
+![cloud-storage](https://miro.medium.com/max/2000/0*b0FqITXZJvls0BAH)
+
+In the example about you see a table with a bunch of jpeg images. `gs://a-cloud-storage-blog.appspot.com` is the Firebase Cloud Storage Bucket Instance where all these images are stored. You can access these images through a generated url that is delivered by the Google Firebase CDN.
+
 
 ## Database
+Firebase has two Database types: The [Cloud Firestore](https://firebase.google.com/docs/database?authuser=0) and the [Realtime Database](https://firebase.google.com/docs/database?authuser=0). Cloud Firestore is proper database that is highly scalable with fast queries and the Realtime Database is mostly used for smaller apps where efficiency and low latency is more important. Firebase has a [survey](https://firebase.google.com/docs/database/rtdb-vs-firestore?authuser=0) that helps you decide which database to use.
 
+The Realtime database and Cloud Firestore both have structures that are very similar to JSON. The difference between the realtime database and cloud firestore is that the realtime database basically works as one large JSON file. The Cloud Firestore however is split up in smaller json files called documents. Another document-oriented database you might be familiar with is [MongoDB](https://www.mongodb.com/). Here is a screenshot of the structure of Cloud Firestore:
+
+![cloud-firestore](https://camo.githubusercontent.com/5b7ef2353e46bcb83366ad3444c57aae5091fd58/68747470733a2f2f692e696d6775722e636f6d2f453033553432362e706e67)
+
+## Conclusion
+Firebase is an incredible platform that helps setting up your applications architecture. You don't have to worry about maintaing and deploying any servers because all of it is handled by Firebase. I recommend reading through the [Firebase Documentation](https://firebase.google.com/docs   
+) if you want to know more about Firebase and how to use it. You should also make a test Firebase project for yourself and mess around with all it has to offer!
 
 ## Sources
 https://firebase.google.com/docs   
 https://medium.com/firebase-developers/what-is-firebase-the-complete-story-abridged-bcc730c5f2c0   
+https://medium.com/google-developers/firebase-google-cloud-whats-different-with-cloud-storage-a33fad7c2b80  
 
 
 
