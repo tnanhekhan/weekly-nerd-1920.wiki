@@ -68,7 +68,7 @@ If we added more elements, the other elements would squish due to flexbox trying
 
 
 ## Pitfalls
-Flexbox is pretty amazing, but according to caniuse.com there are a few browsers that do not support flexbox:
+Flexbox is pretty amazing, but there are is a problem. According to [caniuse.com](https://caniuse.com/) there are a few browsers that do not support flexbox:
 
 ![caniuse](https://i.imgur.com/jj2bRmD.png)
 
