@@ -149,7 +149,7 @@ Rendering the map takes a bit of horsepower however. So expect the performance o
 ![performance-lighthouse](https://i.imgur.com/w5AFdHb.png)
 
 ## Conclusion
-The implementation of OpenLayers was quiet fun to be honest. With my implementation i've also implemented sockets and a backing database for data persistence. So with sockets we have some real time goodness with the rendering of layers and such. This project took a lot of trial and error however so don't be afraid to look at the official [OpenLayers](https://openlayers.org/en/latest/apidoc/index.html) documentation.
+The implementation of OpenLayers was quite fun to be honest. With my project i've also implemented sockets and a backing database for data persistence. So with sockets we have some real time goodness with the rendering of layers for the map and such. This project took a lot of trial and error however so don't be afraid to look at the official [OpenLayers](https://openlayers.org/en/latest/apidoc/index.html) documentation.
 
 ## Sources
 https://openlayers.org/   
