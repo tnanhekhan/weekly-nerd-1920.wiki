@@ -9,7 +9,7 @@ As a developer who recently started to dabble with CSS, Flexbox is a godsend. He
 - [Sources](#sources)
 
 ## Centering Elements
-It is a bit of a meme how convoluted it is to center elements vertically, horizontally or both with CSS.  
+It is a bit of a meme how convoluted it is to position elements with CSS.
 
 ![center css meme](https://memegenerator.net/img/instances/81908073/and-that-developers-is-how-you-vertically-center-in-css.jpg)
 
