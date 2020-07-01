@@ -13,6 +13,8 @@ It is a bit of a meme how convoluted it is to position elements with CSS.
 
 ![center css meme](https://memegenerator.net/img/instances/81908073/and-that-developers-is-how-you-vertically-center-in-css.jpg)
 
+So here is a bit of a guide how to use flexbox for all your positioning needs.
+
 Here is a square box in css:
 ![box](https://i.imgur.com/7NcpGd9.png)
 
